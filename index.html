@@ -82,6 +82,11 @@ nav .btn{min-height:42px;padding:0 18px}
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:36px}
 .svc article{background:var(--panel);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .svc img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.svc .pic{position:relative;display:block;overflow:hidden}
+.svc .pic img{display:block;transition:transform .4s ease}
+.svc .pic span{position:absolute;right:12px;bottom:12px;background:var(--ball);color:#070d1f;font:700 14px Inter,sans-serif;padding:7px 12px;border-radius:999px}
+.svc .pic:hover img,.svc .pic:focus-visible img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.svc .pic img{transition:none}}
 .svc .tx{padding:20px 22px 24px}
 .svc h3{font-size:30px;margin-bottom:8px}
 .svc p{margin:0;color:var(--soft)}
@@ -91,10 +96,10 @@ nav .btn{min-height:42px;padding:0 18px}
   <h2>Servicios</h2>
   <p class="lead">Me especializo en deporte, pero trabajo cualquier proyecto en el que haya personas y una historia que contar.</p>
   <div class="svc">
-    <article><img src="img/t/03.jpg" alt="Dos jugadoras bloqueando en la red" loading="lazy"><div class="tx"><h3>Fotografía deportiva</h3><p>Partidos, torneos y eventos para clubes, federaciones y organizadores. Fotos de jugadores y equipos para familias y redes.</p></div></article>
-    <article><img src="img/t/13.jpg" alt="Retrato urbano de un chico con los brazos cruzados frente a una reja con hiedra" loading="lazy"><div class="tx"><h3>Retrato y moda</h3><p>Sesiones individuales, en pareja o de moda, en exterior o de noche, con un estilo cuidado y natural.</p></div></article>
-    <article><img src="img/t/14.jpg" alt="Retrato nocturno con luz cálida y vaho" loading="lazy"><div class="tx"><h3>Conciertos y eventos</h3><p>Cobertura de conciertos, fiestas y eventos, con luz difícil y momentos que no se repiten.</p></div></article>
-    <article><img src="img/t/08.jpg" alt="Equipo de vóley saltando a la vez en una piña" loading="lazy"><div class="tx"><h3>Contenido y filmmaking</h3><p>Grabación de vídeo y contenido para redes sociales de marcas, clubes, artistas y negocios.</p></div></article>
+    <article><a class="pic" href="tarifas.html#fotografia" aria-label="Ver tarifas"><img src="img/t/03.jpg" alt="Dos jugadoras bloqueando en la red" loading="lazy"><span>Ver tarifas →</span></a><div class="tx"><h3>Fotografía deportiva</h3><p>Partidos, torneos y eventos para clubes, federaciones y organizadores. Fotos de jugadores y equipos para familias y redes.</p></div></article>
+    <article><a class="pic" href="tarifas.html" aria-label="Ver tarifas"><img src="img/t/13.jpg" alt="Retrato urbano de un chico con los brazos cruzados frente a una reja con hiedra" loading="lazy"><span>Ver tarifas →</span></a><div class="tx"><h3>Retrato y moda</h3><p>Sesiones individuales, en pareja o de moda, en exterior o de noche, con un estilo cuidado y natural.</p></div></article>
+    <article><a class="pic" href="tarifas.html" aria-label="Ver tarifas"><img src="img/t/14.jpg" alt="Retrato nocturno con luz cálida y vaho" loading="lazy"><span>Ver tarifas →</span></a><div class="tx"><h3>Conciertos y eventos</h3><p>Cobertura de conciertos, fiestas y eventos, con luz difícil y momentos que no se repiten.</p></div></article>
+    <article><a class="pic" href="tarifas.html#video" aria-label="Ver tarifas"><img src="img/t/08.jpg" alt="Equipo de vóley saltando a la vez en una piña" loading="lazy"><span>Ver tarifas →</span></a><div class="tx"><h3>Contenido y filmmaking</h3><p>Grabación de vídeo y contenido para redes sociales de marcas, clubes, artistas y negocios.</p></div></article>
   </div>
 </div></section>
 
