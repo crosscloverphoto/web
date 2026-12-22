@@ -60,8 +60,15 @@ nav .btn{min-height:42px;padding:0 18px}
 
 <style>
 .hero{position:relative;min-height:min(88vh,820px);display:grid;align-items:end;color:#fff;background:#040816}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,20,.05) 30%,rgba(8,12,20,.85) 100%)}
+.hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.hero .slides img.on{opacity:1}
+.hero .dots{position:absolute;z-index:2;right:max(5vw,16px);bottom:clamp(20px,3vw,32px);display:flex;gap:4px}
+.hero .dots button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.hero .dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45);transition:background .3s,transform .3s}
+.hero .dots button[aria-current]::before{background:var(--ball);transform:scale(1.25)}
+@media (prefers-reduced-motion:reduce){.hero .slides img{transition:none}}
+@media (max-width:640px){.hero .dots{left:50%;right:auto;transform:translateX(-50%);bottom:8px}.hero .in{padding-bottom:56px}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,13,31,.72) 0%,rgba(7,13,31,.35) 55%,rgba(7,13,31,0) 80%),linear-gradient(180deg,rgba(8,12,20,.05) 30%,rgba(8,12,20,.85) 100%)}
 .hero .in{position:relative;z-index:1;padding:clamp(28px,6vw,72px) max(5vw,16px);max-width:1240px;width:100%;margin-inline:auto}
 .hero h1{font-size:clamp(48px,8.5vw,108px);max-width:12ch}
 .hero p{font-size:clamp(17px,1.6vw,20px);max-width:46ch;margin:18px 0 28px;color:#e8ecf3}
@@ -69,7 +76,17 @@ nav .btn{min-height:42px;padding:0 18px}
 .hero .btn.ghost{color:#fff}
 </style>
 <header class="hero" id="inicio">
-  <img src="img/01.jpg" alt="Remate de vóley en el aire en un pabellón con el equipo rival al otro lado de la red">
+  <div class="slides" aria-roledescription="carrusel" aria-label="Fotos de partidos">
+    <img class="slide on" src="img/01.jpg" alt="Remate de vóley en el aire en un pabellón con el equipo rival al otro lado de la red" style="object-position:50% 40%">
+    <img class="slide" src="img/03.jpg" alt="Bloqueo en la red" style="object-position:50% 30%" loading="lazy" decoding="async">
+    <img class="slide" src="img/02.jpg" alt="Bloqueo doble" style="object-position:50% 40%" loading="lazy" decoding="async">
+    <img class="slide" src="img/04.jpg" alt="Colocación a una mano" style="object-position:50% 30%" loading="lazy" decoding="async">
+    <img class="slide" src="img/06.jpg" alt="Recepción" style="object-position:50% 40%" loading="lazy" decoding="async">
+    <img class="slide" src="img/05.jpg" alt="Recepción de la líbero" style="object-position:50% 35%" loading="lazy" decoding="async">
+    <img class="slide" src="img/10.jpg" alt="Piña del equipo" style="object-position:50% 40%" loading="lazy" decoding="async">
+    <img class="slide" src="img/11.jpg" alt="Jugador con balón" style="object-position:50% 40%" loading="lazy" decoding="async">
+  </div>
+  <div class="dots"><button type="button" aria-label="Foto 1 de 8" aria-current="true"></button><button type="button" aria-label="Foto 2 de 8"></button><button type="button" aria-label="Foto 3 de 8"></button><button type="button" aria-label="Foto 4 de 8"></button><button type="button" aria-label="Foto 5 de 8"></button><button type="button" aria-label="Foto 6 de 8"></button><button type="button" aria-label="Foto 7 de 8"></button><button type="button" aria-label="Foto 8 de 8"></button></div>
   <div class="in">
     <h1>Fotografía deportiva que se siente</h1>
     <p>Partidos, torneos, retratos y contenido para redes en Cullera, Valencia y alrededores. Capto la jugada y la emoción que hay detrás.</p>
@@ -214,6 +231,16 @@ document.addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowLeft
 addEventListener('claude:export',e=>e.detail.setRows('#grid',items.map(i=>({Foto:i[2],Categoría:i[1]}))));
 draw('todo');
 }
+</script>
+<script>
+(()=>{const h=document.getElementById('inicio');if(!h)return;const im=[...h.querySelectorAll('.slides img')],d=[...h.querySelectorAll('.dots button')];let i=0,t;
+const rm=matchMedia('(prefers-reduced-motion: reduce)');
+const go=n=>{im[i].classList.remove('on');d[i].removeAttribute('aria-current');i=(n+im.length)%im.length;im[i].classList.add('on');d[i].setAttribute('aria-current','true');};
+const play=()=>{clearInterval(t);if(!rm.matches)t=setInterval(()=>go(i+1),5000);};
+d.forEach((b,n)=>b.addEventListener('click',()=>{go(n);play();}));
+h.addEventListener('mouseenter',()=>clearInterval(t));h.addEventListener('mouseleave',play);
+document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(t):play());
+rm.addEventListener('change',play);play();})();
 </script>
 </body>
 </html>
