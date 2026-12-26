@@ -189,7 +189,7 @@ dialog .close{position:absolute;top:10px;right:12px;width:48px;height:48px;borde
 .about p{font-size:clamp(17px,1.5vw,19px);color:#e6ecff;margin:20px 0 0;max-width:52ch}
 .about img{border-radius:22px;aspect-ratio:4/5;object-fit:cover;object-position:46% 50%;width:100%}
 .about .mono{color:#b9c6ea;margin-top:26px}
-@media(max-width:820px){.about{grid-template-columns:1fr}}
+@media(max-width:820px){.about{grid-template-columns:1fr}.about img{order:-1}}
 
 /* Contacto y FAQ */
 #contacto{background:var(--deep)}
@@ -299,7 +299,7 @@ footer a{color:var(--soft)}
   </div>
   <div class="grid" id="grid"></div>
 </div></section>
-<dialog id="lb"><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
+<dialog id="lb"><figure><img id="lbimg" alt=""></figure>
   <button class="ctl prev" id="lbprev" aria-label="Foto anterior">‹</button><button class="ctl next" id="lbnext" aria-label="Foto siguiente">›</button><button class="close" id="lbclose" aria-label="Cerrar">×</button></dialog>
 
 <section class="band" id="proceso"><div class="wrap">
@@ -420,10 +420,10 @@ const items=[
  ['21','deporte','Piña antes del punto'],['22','deporte','Remate contra el bloqueo'],['23','deporte','Preparando el saque'],
  ['13','retrato','Retrato urbano'],['14','retrato','Retrato nocturno'],['15','retrato','Retrato editorial'],
  ['19','creativa','Fotografía urbana']];
-const grid=document.getElementById('grid'),lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');
+const grid=document.getElementById('grid'),lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
 let shown=[],idx=0;
 const draw=f=>{grid.innerHTML='';shown=items.filter(i=>f==='todo'||i[1]===f);shown.forEach(([n,,t],k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ampliar: '+t);b.innerHTML=`<img src="img/t/${n}.jpg" alt="${t}" loading="lazy"><span class="mono">${t}</span>`;b.onclick=()=>open(k);grid.appendChild(b)})};
-const open=k=>{idx=k;const [n,,t]=shown[k];lbimg.src=`img/${n}.jpg`;lbimg.alt=t;lbcap.textContent=t;if(!lb.open)lb.showModal()};
+const open=k=>{idx=k;const [n,,t]=shown[k];lbimg.src=`img/${n}.jpg`;lbimg.alt=t;if(!lb.open)lb.showModal()};
 document.getElementById('lbprev').onclick=()=>open((idx-1+shown.length)%shown.length);
 document.getElementById('lbnext').onclick=()=>open((idx+1)%shown.length);
 document.getElementById('lbclose').onclick=()=>lb.close();
