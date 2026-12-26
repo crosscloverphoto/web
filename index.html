@@ -21,226 +21,428 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"CrossClover photo","description":"Fotografía deportiva, retrato, moda, conciertos y contenido audiovisual para redes.","url":"https://crosscloverphoto.com/","image":"https://crosscloverphoto.com/og.jpg","telephone":"+34744612150","email":"hola@crosscloverphoto.com","address":{"@type":"PostalAddress","addressLocality":"Cullera","addressRegion":"Valencia","addressCountry":"ES"},"areaServed":["Cullera","Valencia","Sueca","Alzira","Gandia","Xàtiva","Ontinyent"],"sameAs":["https://www.instagram.com/crossclover_/","https://www.linkedin.com/in/jairopidal"]}</script>
 <meta name="claude:search" content="Web de un fotógrafo deportivo con base en Cullera: fotografía de vóley, retrato, moda, conciertos y contenido para redes. Tiene portada a pantalla completa con una foto de un remate, servicios, galería filtrable con visor, sobre mí, zona de trabajo y contacto por WhatsApp. Es un portfolio o web de negocio de fotografía.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b1736;--ink:#f2f4f8;--soft:#a9b4c9;--court:#1546d6;--courtd:#7fa2ff;--ball:#ff5a1f;--line:#22345f;--panel:#12224a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.02;margin:0;font-weight:800}
-h2{font-size:clamp(36px,5vw,56px)}
-a{color:inherit}img{max-width:100%;display:block}
-.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin-inline:auto}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent}
-.btn.main{background:var(--ball);color:#fff}.btn.ghost{border-color:currentColor}
+@font-face{font-family:"Big Shoulders Display";src:url(fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Big Shoulders Display";src:url(fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{color-scheme:dark;--bg:#0b1736;--bg2:#12224a;--panel:#12224a;--deep:#0b1736;--ink:#f2f4f8;--soft:#a9b4c9;--mute:#6f7d9c;--line:#22345f;--ball:#ff5a1f;--courtd:#7fa2ff;
+--mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--disp:"Big Shoulders Display",Impact,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.mono{font:500 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.wrap{width:min(1240px,100% - 2*max(5vw,20px));margin-inline:auto}
+.band{padding:clamp(90px,12vw,160px) 0}
+h2.big{font:900 clamp(56px,9vw,128px)/.88 var(--disp);text-transform:uppercase;margin:0;letter-spacing:.005em}
+h2.big .dim{color:var(--mute)}
 :focus-visible{outline:3px solid var(--ball);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
 
-<style>
-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .logo{font:800 24px/1 "Big Shoulders Display",Impact,sans-serif;text-decoration:none;letter-spacing:.01em}
-nav .logo span{color:var(--ball)}
-nav .links{display:flex;gap:22px;margin-left:auto;font-weight:500}
-nav .links a{text-decoration:none;color:var(--soft)}nav .links a:hover{color:var(--ink)}
-nav .btn{min-height:42px;padding:0 18px}
-@media(max-width:760px){nav .links{display:none}nav .btn{margin-left:auto}}
-</style>
-<nav>
-  <a class="logo" href="#inicio">CrossClover <span>photo</span></a>
-  <div class="links"><a href="#servicios">Servicios</a><a href="#portfolio">Portfolio</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></div>
-  <a class="btn main" href="https://wa.me/34744612150">WhatsApp</a>
-</nav>
+/* Navegación flotante */
+.pill{position:fixed;top:18px;left:50%;translate:-50% 0;z-index:30;display:flex;gap:8px}
+.pill a,.pill button{display:inline-flex;align-items:center;gap:14px;height:46px;padding:0 8px 0 20px;border-radius:999px;border:1px solid #ffffff1a;background:#12224ae0;backdrop-filter:blur(10px);color:#fff;font:600 15px var(--sans);text-decoration:none;cursor:pointer;box-shadow:0 10px 30px #050c2066}
+.pill button{padding-right:20px}
+.pill button i{width:7px;height:7px;border-radius:50%;background:#fff;transition:transform .3s}
+.pill button[aria-expanded=true] i{transform:scale(1.8);background:var(--ball)}
+.pill a span{width:32px;height:32px;border-radius:50%;background:var(--ball);display:grid;place-items:center;font-size:17px}
+.menu{position:fixed;inset:0;z-index:25;background:#0b1736f2;backdrop-filter:blur(6px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .35s}
+.menu.open{opacity:1;pointer-events:auto}
+.menu ol{list-style:none;margin:0;padding:0;counter-reset:m}
+.menu li{counter-increment:m}
+.menu a{display:flex;align-items:baseline;gap:18px;font:900 clamp(44px,8vw,96px)/1.02 var(--disp);text-transform:uppercase;text-decoration:none;color:var(--ink);transition:color .2s}
+.menu a::before{content:"0" counter(m);font:500 13px var(--mono);color:var(--mute);letter-spacing:.08em}
+.menu a:hover{color:var(--ball)}
 
-<style>
-.hero{position:relative;min-height:min(88vh,820px);display:grid;align-items:end;color:#fff;background:#0a1430}
-.hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
-.hero .slides img.on{opacity:1}
-.hero .dots{position:absolute;z-index:2;right:max(5vw,16px);bottom:clamp(20px,3vw,32px);display:flex;gap:4px}
-.hero .dots button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
-.hero .dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45);transition:background .3s,transform .3s}
-.hero .dots button[aria-current]::before{background:var(--ball);transform:scale(1.25)}
-@media (prefers-reduced-motion:reduce){.hero .slides img{transition:none}}
-@media (max-width:640px){.hero .dots{left:50%;right:auto;transform:translateX(-50%);bottom:8px}.hero .in{padding-bottom:56px}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,23,54,.72) 0%,rgba(11,23,54,.35) 55%,rgba(11,23,54,0) 80%),linear-gradient(180deg,rgba(10,20,48,.05) 30%,rgba(10,20,48,.85) 100%)}
-.hero .in{position:relative;z-index:1;padding:clamp(28px,6vw,72px) max(5vw,16px);max-width:1240px;width:100%;margin-inline:auto}
-.hero h1{font-size:clamp(48px,8.5vw,108px);max-width:12ch}
-.hero p{font-size:clamp(17px,1.6vw,20px);max-width:46ch;margin:18px 0 28px;color:#e8ecf3}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hero .btn.ghost{color:#fff}
-</style>
-<header class="hero" id="inicio">
-  <div class="slides" aria-roledescription="carrusel" aria-label="Fotos de partidos">
-    <img class="slide on" src="img/01.jpg" alt="Remate de vóley en el aire en un pabellón con el equipo rival al otro lado de la red" style="object-position:50% 40%">
-    <img class="slide" src="img/03.jpg" alt="Bloqueo en la red" style="object-position:50% 30%" loading="lazy" decoding="async">
-    <img class="slide" src="img/02.jpg" alt="Bloqueo doble" style="object-position:50% 40%" loading="lazy" decoding="async">
-    <img class="slide" src="img/04.jpg" alt="Colocación a una mano" style="object-position:50% 30%" loading="lazy" decoding="async">
-    <img class="slide" src="img/06.jpg" alt="Recepción" style="object-position:50% 40%" loading="lazy" decoding="async">
-    <img class="slide" src="img/05.jpg" alt="Recepción de la líbero" style="object-position:50% 35%" loading="lazy" decoding="async">
-    <img class="slide" src="img/10.jpg" alt="Piña del equipo" style="object-position:50% 40%" loading="lazy" decoding="async">
-    <img class="slide" src="img/11.jpg" alt="Jugador con balón" style="object-position:50% 40%" loading="lazy" decoding="async">
-  </div>
-  <div class="dots"><button type="button" aria-label="Foto 1 de 8" aria-current="true"></button><button type="button" aria-label="Foto 2 de 8"></button><button type="button" aria-label="Foto 3 de 8"></button><button type="button" aria-label="Foto 4 de 8"></button><button type="button" aria-label="Foto 5 de 8"></button><button type="button" aria-label="Foto 6 de 8"></button><button type="button" aria-label="Foto 7 de 8"></button><button type="button" aria-label="Foto 8 de 8"></button></div>
-  <div class="in">
-    <h1>Fotografía deportiva que se siente</h1>
-    <p>Partidos, torneos, retratos y contenido para redes en Cullera, Valencia y alrededores. Capto la jugada y la emoción que hay detrás.</p>
-    <div class="ctas"><a class="btn main" href="https://wa.me/34744612150">Pedir presupuesto</a><a class="btn ghost" href="#portfolio">Ver portfolio</a></div>
-  </div>
-</header>
+/* Portada */
+.hero{position:relative;min-height:100svh;display:grid;overflow:hidden;background:var(--deep)}
+.hero>img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:80% 35%;transform:scale(1.06);animation:zoom 14s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0b1736f5 0%,#0b1736e0 30%,#0b173680 52%,#0b173600 72%)}
+.hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-38%;height:70%;background:radial-gradient(50% 50% at 50% 50%,#ff5a1fcc 0%,#ff5a1f55 38%,#0b173600 72%);filter:blur(30px);pointer-events:none;z-index:1}
+.hero .fade{position:absolute;inset:auto 0 0;height:32%;background:linear-gradient(180deg,#0b173600,var(--bg));z-index:1}
+.hero .in{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 max(5vw,20px)}
+.hero h1{font:900 clamp(64px,10.5vw,168px)/.84 var(--disp);text-transform:uppercase;margin:0;letter-spacing:.005em}
+.hero h1 b{color:var(--ball);font-weight:900}
+.hero .who{margin:22px 0 18px;color:#dbe3f3}
+.hero .links{display:flex;gap:22px}
+.hero .links a{text-decoration:none;color:#fff}
+.hero .links a:hover{color:var(--ball)}
+.hero .side{text-align:right;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:120px;color:#dbe3f3}
+.hero .side .down{animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+@media(max-width:720px){.hero .in{grid-template-columns:1fr;align-content:end;padding-bottom:22vh}.hero .side{display:none}.hero>img{object-position:70% 30%}}
 
-<style>
+
+/* Transición de la portada */
+.hero .in,.hero>img,.hero::after{will-change:transform,opacity}
+.hero .in{transition:none}
+.hero .down{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0;text-align:right}
+.hero{cursor:s-resize}
+.hero a,.hero button{cursor:pointer}
+
+/* Manifiesto */
+#manifiesto{background:var(--bg)}
+.say{font:800 clamp(30px,4.6vw,64px)/1.08 var(--disp);text-transform:uppercase;margin:0;max-width:22ch}
+.say span{color:#2b3d6b;transition:color .35s}
+.say span.on{color:var(--ink)}
+.say span.hl.on{color:var(--ball)}
+.say .chip{display:inline-block;width:1.55em;height:.95em;border-radius:.18em;vertical-align:-.06em;margin-right:.18em;background:url(img/t/01.jpg) center/cover;opacity:0;transform:scale(.6);transition:.5s}
+.say.started .chip{opacity:1;transform:none}
+
+/* Mejores fotos: baraja */
+#mejores{background:var(--bg2)}
+.deck-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.deck-wrap p{color:var(--soft);max-width:40ch;margin:22px 0 26px}
+.deck{position:relative;aspect-ratio:4/3;cursor:pointer;perspective:1200px}
+.deck img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:22px;box-shadow:0 30px 60px #050c2080;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s}
+.deck img[data-p="0"]{transform:translate(0,0) rotate(0);z-index:5}
+.deck img[data-p="1"]{transform:translate(-4%,-5%) rotate(-4deg) scale(.96);z-index:4;filter:brightness(.7)}
+.deck img[data-p="2"]{transform:translate(4%,-9%) rotate(3deg) scale(.92);z-index:3;filter:brightness(.55)}
+.deck img[data-p="3"]{transform:translate(-2%,-12%) rotate(-2deg) scale(.88);z-index:2;filter:brightness(.45)}
+.deck img[data-p="out"]{transform:translate(70%,10%) rotate(14deg);opacity:0;z-index:6}
+.deck img[data-p="hide"]{opacity:0;transform:scale(.85);z-index:1}
+.ctrl{display:flex;align-items:center;gap:14px}
+.ctrl button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:#fff;font-size:20px;cursor:pointer}
+.ctrl button:hover{border-color:var(--ball)}
+.ctrl .cnt{color:var(--soft)}
+@media(max-width:820px){.deck-wrap{grid-template-columns:1fr}}
+
+/* Datos */
+#datos{background:var(--bg2)}
+.rows{margin-top:46px;border-top:1px solid var(--line)}
+.rows div{display:grid;grid-template-columns:120px 1fr minmax(0,1.2fr);gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.rows strong{font:900 clamp(40px,5.5vw,76px)/1 var(--disp)}
+.rows .mono{color:var(--mute)}
+.rows p{margin:0;color:var(--soft)}
+@media(max-width:720px){.rows div{grid-template-columns:48px 1fr}.rows p{grid-column:2}}
+
+/* Servicios */
 #servicios{background:var(--bg)}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:36px}
-.svc article{background:var(--panel);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.svc img{aspect-ratio:4/3;object-fit:cover;width:100%}
-.svc .pic{position:relative;display:block;overflow:hidden}
-.svc .pic img{display:block;transition:transform .4s ease}
-.svc .pic:hover img,.svc .pic:focus-visible img{transform:scale(1.04)}
-@media (prefers-reduced-motion:reduce){.svc .pic img{transition:none}}
-.svc .tx{padding:20px 22px 24px}
-.svc h3{font-size:30px;margin-bottom:8px}
-.svc p{margin:0;color:var(--soft)}
-.lead{font-size:18px;color:var(--soft);max-width:60ch;margin:14px 0 0}
-</style>
-<section class="band" id="servicios"><div class="wrap">
-  <h2>Servicios</h2>
-  <p class="lead">Me especializo en deporte, pero trabajo en cualquier proyecto en el que haya personas y una historia que contar.</p>
-  <div class="svc">
-    <article><a class="pic" href="tarifas.html#fotografia"><img src="img/t/03.jpg" alt="Dos jugadoras bloqueando en la red" loading="lazy"></a><div class="tx"><h3>Fotografía deportiva</h3><p>Partidos, torneos y eventos para clubes, federaciones y organizadores. Fotos de jugadores y equipos para familias y redes.</p></div></article>
-    <article><a class="pic" href="retrato.html"><img src="img/t/13.jpg" alt="Retrato urbano de un chico con los brazos cruzados frente a una reja con hiedra" loading="lazy"></a><div class="tx"><h3>Retrato y moda</h3><p>Sesiones individuales, en pareja o de moda, en exterior o de noche, con un estilo cuidado y natural.</p></div></article>
-    <article><a class="pic" href="eventos.html"><img src="img/t/14.jpg" alt="Retrato nocturno con luz cálida y vaho" loading="lazy"></a><div class="tx"><h3>Conciertos y eventos</h3><p>Cobertura de conciertos, fiestas y eventos, con luz difícil y momentos que no se repiten.</p></div></article>
-    <article><a class="pic" href="contenido.html"><img src="img/t/08.jpg" alt="Equipo de vóley saltando a la vez en una piña" loading="lazy"></a><div class="tx"><h3>Contenido y filmmaking</h3><p>Grabación de vídeo y contenido para redes sociales de marcas, clubes, artistas y negocios.</p></div></article>
-  </div>
-</div></section>
+.svc{display:grid;gap:22px;margin-top:54px}
+.svc a{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center;padding:14px;border-radius:26px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;transition:border-color .3s,transform .3s}
+.svc a:hover{border-color:var(--ball);transform:translateY(-3px)}
+.svc .ph{overflow:hidden;border-radius:16px;aspect-ratio:16/10}
+.svc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.svc a:hover .ph img{transform:scale(1.05)}
+.svc .mono{color:var(--mute)}
+.svc h3{font:900 clamp(38px,4.6vw,64px)/.95 var(--disp);text-transform:uppercase;margin:8px 0 14px}
+.svc p{color:var(--soft);margin:0 0 18px;max-width:46ch}
+.svc .go{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ball);color:#fff;font-size:20px}
+.svc a:nth-child(even){grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.svc a:nth-child(even) .ph{order:2}
+@media(max-width:820px){.svc a,.svc a:nth-child(even){grid-template-columns:1fr}.svc a:nth-child(even) .ph{order:0}.svc .tx{padding:0 8px 10px}}
 
-<style>
-#portfolio{background:var(--panel)}
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 24px}
-.filters button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+
+/* Transición de servicios: tarjetas que se apilan al bajar */
+.svc{gap:0}
+.svc a{position:sticky;top:calc(96px + var(--i)*18px);margin-bottom:34px;transform-origin:50% 0;box-shadow:0 -18px 40px #050c2055;will-change:transform,filter}
+.svc a:last-child{margin-bottom:0}
+.svc a:hover{transform:none}
+@media (prefers-reduced-motion:reduce){.svc a{position:relative;top:auto}}
+
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.01s}
+.pt{position:fixed;z-index:200;overflow:hidden;border-radius:18px;pointer-events:none;view-transition-name:pt;contain:paint;transition:left .75s cubic-bezier(.65,0,.35,1),top .75s cubic-bezier(.65,0,.35,1),width .75s cubic-bezier(.65,0,.35,1),height .75s cubic-bezier(.65,0,.35,1),border-radius .75s cubic-bezier(.65,0,.35,1)}
+.pt img{width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.pt::after{content:"";position:absolute;inset:0;background:#0b1736;opacity:0;transition:opacity .75s cubic-bezier(.65,0,.35,1)}
+.pt b{position:absolute;left:6vw;bottom:9vh;z-index:2;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:clamp(40px,7vw,110px);line-height:.9;text-transform:uppercase;color:#fff;opacity:0;transform:translateY(24px);transition:opacity .5s .35s ease-out,transform .7s .3s cubic-bezier(.65,0,.35,1)}
+.pt.on{border-radius:0}.pt.on img{transform:scale(1.06)}.pt.on::after{opacity:.55}.pt.on b{opacity:1;transform:none}
+/* Portfolio */
+#portfolio{background:var(--bg2)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 26px}
+.filters button{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{columns:3 280px;column-gap:14px}
-.grid button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden;break-inside:avoid}
-.grid img{width:100%;height:auto;transition:transform .4s}
-.grid button:hover img{transform:scale(1.03)}
-dialog{border:0;padding:0;background:#08122c;color:#fff;max-width:100vw;max-height:100vh;width:100vw;height:100%}
-dialog::backdrop{background:#08122cee}
+.grid button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden;break-inside:avoid;position:relative}
+.grid img{width:100%;height:auto;transition:transform .5s}
+.grid button:hover img{transform:scale(1.04)}
+.grid button span{position:absolute;left:12px;bottom:12px;padding:6px 10px;border-radius:999px;background:#0b1736cc;opacity:0;transform:translateY(6px);transition:.3s}
+.grid button:hover span{opacity:1;transform:none}
+dialog{border:0;padding:0;background:#0b1736;color:#fff;max-width:100vw;max-height:100vh;width:100vw;height:100%}
+dialog::backdrop{background:#0b1736ee}
 dialog figure{margin:0;height:100%;display:grid;grid-template-rows:1fr auto;place-items:center;padding:56px 16px 16px}
 dialog img{max-height:calc(100vh - 140px);width:auto;object-fit:contain}
 dialog figcaption{padding:12px;color:#cfd6e2}
 dialog .ctl{position:absolute;top:50%;translate:0 -50%;width:52px;height:52px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:26px;cursor:pointer}
 dialog .prev{left:12px}dialog .next{right:12px}
 dialog .close{position:absolute;top:10px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:24px;cursor:pointer}
+
+/* Proceso */
+#proceso{background:var(--bg)}
+.track{position:relative;height:2px;background:var(--line);margin:56px 0 34px}
+.track i{position:absolute;left:0;top:0;height:2px;width:var(--p,0%);background:var(--ink);transition:width .2s linear}
+.track i::after{content:"";position:absolute;right:-6px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--ball)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.steps figure{margin:0}
+.steps .ph{border-radius:16px;overflow:hidden;aspect-ratio:1/1;background:var(--panel)}
+.steps .ph img{width:100%;height:100%;object-fit:contain}
+.steps h3{font:900 32px/1 var(--disp);text-transform:uppercase;margin:6px 0 8px}
+.steps .mono{color:var(--mute);margin:18px 0 0}
+.steps p{margin:0;color:var(--soft)}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+
+/* Sobre mí */
+#sobre-mi{background:var(--panel)}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center}
+.about p{font-size:clamp(17px,1.5vw,19px);color:#e6ecff;margin:20px 0 0;max-width:52ch}
+.about img{border-radius:22px;aspect-ratio:4/5;object-fit:cover;object-position:46% 50%;width:100%}
+.about .mono{color:#b9c6ea;margin-top:26px}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+
+/* Contacto y FAQ */
+#contacto{background:var(--deep)}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px)}
+.cta h2{margin-left:-.38em}@media(max-width:820px){.cta h2{margin-left:-.05em}}
+.cta p{color:var(--soft);font-size:18px;margin:22px 0 30px;max-width:42ch}
+.cta .num{display:block;font:900 clamp(44px,6vw,84px)/1 var(--disp);color:var(--ball);text-decoration:none;margin-bottom:24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600;color:#fff}
+.btn.main{background:var(--ball);border-color:var(--ball)}
+.btn:hover{border-color:var(--ball)}
+.faq h3{margin:0 0 14px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:20px 0;cursor:pointer;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .mono{color:var(--mute)}
+.faq summary::after{content:"+";font-size:24px;color:var(--ball);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 20px 56px;color:var(--soft)}
+@media(max-width:820px){.cta{grid-template-columns:1fr}}
+footer{background:var(--deep);border-top:1px solid var(--line);color:var(--mute);padding:26px max(5vw,20px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:var(--soft)}
+
+/* Aparición al hacer scroll */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.say span{color:var(--ink)}}
 </style>
+</head>
+<body>
+
+<nav class="pill" aria-label="Navegación">
+  <button type="button" id="mbtn" aria-expanded="false" aria-controls="menu">Menú <i></i></button>
+  <a href="#contacto">Contacto <span aria-hidden="true">→</span></a>
+</nav>
+<div class="menu" id="menu" aria-hidden="true">
+  <ol>
+    <li><a href="#mejores">Mejores fotos</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ol>
+</div>
+
+<header class="hero" id="inicio">
+  <img id="heroimg" src="img/01.jpg" alt="Remate de vóley en el aire en un pabellón">
+  <div class="fade"></div>
+  <div class="in" id="heroin">
+    <div>
+      <h1>CrossClover<br><b>photo</b></h1>
+      <p class="who mono">Fotografía deportiva<br>&amp; filmmaking · Valencia</p>
+      <div class="links mono"><a href="https://www.instagram.com/crossclover_/">Instagram ↗</a><a href="https://www.linkedin.com/in/jairopidal">LinkedIn ↗</a><a href="https://wa.me/34744612150">WhatsApp ↗</a></div>
+    </div>
+    <div class="side mono"><span>Portfolio<br>2026</span><button type="button" class="down" id="godown">Desliza ↓</button></div>
+  </div>
+</header>
+
+<section class="band" id="manifiesto"><div class="wrap">
+  <p class="say" id="say" data-text="Fotos que no solo enseñan la jugada, sino la *emoción* que hay detrás, para que tu club, tu marca o tu historia se vean como se *sienten*."><span class="chip" aria-hidden="true"></span></p>
+</div></section>
+
+<section class="band" id="mejores"><div class="wrap deck-wrap">
+  <div class="rv">
+    <h2 class="big">Mejores<br><span class="dim">fotos</span></h2>
+    <p>Una selección de partidos de la temporada. Toca la foto para pasar a la siguiente.</p>
+    <div class="ctrl"><button type="button" id="dprev" aria-label="Foto anterior">←</button><button type="button" id="dnext" aria-label="Foto siguiente">→</button><span class="cnt mono" id="dcnt">01 / 06</span></div>
+  </div>
+  <div class="deck rv" id="deck" role="button" tabindex="0" aria-label="Pasar a la siguiente foto">
+    <img src="img/01.jpg" alt="Remate en el aire" data-p="0">
+    <img src="img/02.jpg" alt="Bloqueo doble" data-p="1">
+    <img src="img/10.jpg" alt="Piña del equipo" data-p="2">
+    <img src="img/21.jpg" alt="Piña antes del punto" data-p="3" style="object-position:50% 30%">
+    <img src="img/11.jpg" alt="Jugador con balón" data-p="hide">
+    <img src="img/04.jpg" alt="Colocación a una mano" data-p="hide" style="object-position:50% 25%">
+  </div>
+</div></section>
+
+<section class="band" id="datos" style="padding-top:0"><div class="wrap">
+  <h2 class="big rv">Lo que <span class="dim">te llevas</span></h2>
+  <div class="rows">
+    <div class="rv"><span class="mono">01</span><strong>72 h</strong><p>Fotos de un partido editadas y listas para publicar.</p></div>
+    <div class="rv"><span class="mono">02</span><strong>24 h</strong><p>Selección para redes en conciertos y entregas urgentes.</p></div>
+    <div class="rv"><span class="mono">03</span><strong>0 €</strong><p>De desplazamiento en Valencia y alrededores.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="servicios"><div class="wrap">
+  <h2 class="big rv">Servicios</h2>
+  <div class="svc">
+    <a style="--i:0" href="tarifas.html#fotografia"><div class="ph"><img src="img/03.jpg" alt="Dos jugadoras bloqueando en la red" loading="lazy" style="object-position:50% 30%"></div><div class="tx"><span class="mono">01</span><h3>Fotografía deportiva</h3><p>Partidos, torneos y temporadas para clubes, federaciones y organizadores. Fotos de jugadores y equipos para familias y redes.</p><span class="go" aria-hidden="true">→</span></div></a>
+    <a style="--i:1" href="retrato.html"><div class="ph"><img src="img/13.jpg" alt="Retrato urbano frente a una reja con hiedra" loading="lazy"></div><div class="tx"><span class="mono">02</span><h3>Retrato y moda</h3><p>Sesiones individuales, en pareja o de moda, en exterior o de noche, con un estilo cuidado y natural.</p><span class="go" aria-hidden="true">→</span></div></a>
+    <a style="--i:2" href="eventos.html"><div class="ph"><img src="img/14.jpg" alt="Retrato nocturno con luz cálida" loading="lazy"></div><div class="tx"><span class="mono">03</span><h3>Conciertos y eventos</h3><p>Cobertura de conciertos, fiestas y eventos, con luz difícil y momentos que no se repiten.</p><span class="go" aria-hidden="true">→</span></div></a>
+    <a style="--i:3" href="contenido.html"><div class="ph"><img src="img/08.jpg" alt="Equipo de vóley saltando en una piña" loading="lazy"></div><div class="tx"><span class="mono">04</span><h3>Contenido y filmmaking</h3><p>Vídeo y contenido para redes de marcas, clubes, artistas y negocios.</p><span class="go" aria-hidden="true">→</span></div></a>
+  </div>
+</div></section>
+
 <section class="band" id="portfolio"><div class="wrap">
-  <h2>Portfolio</h2>
+  <h2 class="big rv">Portfolio</h2>
   <div class="filters" id="filters">
-    <button type="button" id="f-todo" data-f="todo" aria-pressed="true">Todo</button>
-    <button type="button" id="f-deporte" data-f="deporte" aria-pressed="false">Deporte</button>
-    <button type="button" id="f-retrato" data-f="retrato" aria-pressed="false">Retrato y moda</button>
-    <button type="button" id="f-creativa" data-f="creativa" aria-pressed="false">Creativa</button>
+    <button type="button" data-f="todo" aria-pressed="true">Todo</button>
+    <button type="button" data-f="deporte" aria-pressed="false">Deporte</button>
+    <button type="button" data-f="retrato" aria-pressed="false">Retrato y moda</button>
+    <button type="button" data-f="creativa" aria-pressed="false">Creativa</button>
   </div>
   <div class="grid" id="grid"></div>
 </div></section>
 <dialog id="lb"><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
   <button class="ctl prev" id="lbprev" aria-label="Foto anterior">‹</button><button class="ctl next" id="lbnext" aria-label="Foto siguiente">›</button><button class="close" id="lbclose" aria-label="Cerrar">×</button></dialog>
 
-<style>
-#sobre-mi{background:#12285e;color:#fff}
-.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.about img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;width:100%}
-.about p{font-size:clamp(17px,1.5vw,19px);color:#e6ecff;margin:18px 0 0}
-.traits{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.traits span{background:#ffffff1f;border-radius:999px;padding:8px 16px;font-weight:600}
-@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
-</style>
+<section class="band" id="proceso"><div class="wrap">
+  <h2 class="big rv">Proceso</h2>
+  <div class="track" id="track"><i></i></div>
+  <div class="steps">
+    <figure class="rv"><div class="ph"><img src="img/12.jpg" alt="Jugadores celebrando un punto" loading="lazy"></div><figcaption><div class="mono">01</div><h3>Tu idea</h3><p>Me cuentas por WhatsApp o por teléfono qué necesitas, cuándo y dónde. Te paso presupuesto sin compromiso.</p></figcaption></figure>
+    <figure class="rv"><div class="ph"><img src="img/04.jpg" alt="Colocación a una mano junto a la red" loading="lazy"></div><figcaption><div class="mono">02</div><h3>Disparo</h3><p>Preparamos la sesión o el partido juntos y me adapto al horario que te vaya bien.</p></figcaption></figure>
+    <figure class="rv"><div class="ph"><img src="img/07.jpg" alt="Jugador celebrando un punto" loading="lazy"></div><figcaption><div class="mono">03</div><h3>Entrega</h3><p>Recibes las fotos editadas, listas para imprimir, publicar o compartir con el equipo.</p></figcaption></figure>
+  </div>
+</div></section>
+
 <section class="band" id="sobre-mi"><div class="wrap about">
-  <div>
-    <h2>Sobre mí</h2>
+  <div class="rv">
+    <h2 class="big">Sobre <span style="color:#9fb4ff">mí</span></h2>
     <p>Soy fotógrafo y filmmaker de Cullera. Me especializo en fotografía deportiva y también hago retrato, moda, conciertos y contenido para redes.</p>
     <p>Lo que más me gusta de mi trabajo es la gente. Soy cercano, comunicativo y resolutivo: te escucho, te explico cómo lo vamos a hacer y me adapto a lo que surja, para que estés cómodo y te lleves exactamente las fotos que necesitas.</p>
+    <p class="mono">Valencia y alrededores · Horario adaptable</p>
   </div>
-  <img src="img/t/13.jpg" alt="Retrato de un chico con gorro frente a una ventana con reja rodeada de hiedra" loading="lazy">
+  <img class="rv" src="img/13.jpg" alt="Retrato de Jairo frente a una ventana con reja rodeada de hiedra" loading="lazy">
 </div></section>
 
-<style>
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:32px}
-.steps div{border-top:4px solid var(--ball);padding-top:16px}
-.steps h3{font-size:28px;margin-bottom:6px}
-.steps p{margin:0;color:var(--soft)}
-.zone{margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.zone strong{font:800 28px "Big Shoulders Display",Impact,sans-serif;margin-right:8px}
-.zone span{border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500}
-.zone span:first-of-type{border-color:var(--ball);color:var(--ball)}
-</style>
-<section class="band" id="como-trabajo"><div class="wrap">
-  <h2>Cómo trabajo</h2>
-  <div class="steps">
-    <div><h3>Me cuentas tu idea</h3><p>Por WhatsApp o llamada: qué necesitas, cuándo y dónde. Te paso presupuesto sin compromiso.</p></div>
-    <div><h3>Preparamos y disparamos</h3><p>Organizo la sesión o el partido contigo y me adapto al horario que te vaya bien.</p></div>
-    <div><h3>Recibes tus fotos</h3><p>Te entrego las fotos editadas, listas para imprimir, publicar o compartir con el equipo.</p></div>
+<section class="band" id="contacto"><div class="wrap cta">
+  <div class="rv">
+    <h2 class="big">¿Hablamos?</h2>
+    <p>Cuéntame tu partido, tu evento o tu idea y te respondo con un presupuesto.</p>
+    <a class="num" href="tel:+34744612150">744 612 150</a>
+    <div class="btns"><a class="btn main" href="https://wa.me/34744612150">Escríbeme por WhatsApp →</a><a class="btn" href="mailto:hola@crosscloverphoto.com">hola@crosscloverphoto.com</a></div>
   </div>
-  <div class="zone"><strong>Dónde trabajo</strong><span>Valencia y alrededores</span></div>
+  <div class="faq rv">
+    <h3 class="mono" style="color:var(--mute)">Preguntas frecuentes</h3>
+    <details><summary><span class="mono">01</span>¿Cuánto tardas en entregar?</summary><p>Las fotos de un partido, en unas 72 horas. Las sesiones de retrato, en 5–7 días. Si lo necesitas antes, hay entrega urgente.</p></details>
+    <details><summary><span class="mono">02</span>¿Te desplazas?</summary><p>Sí. El desplazamiento está incluido en Valencia y alrededores. Para más lejos te lo indico en el presupuesto.</p></details>
+    <details><summary><span class="mono">03</span>¿Cómo se reserva?</summary><p>Con el 30 % al confirmar la fecha y el resto a la entrega.</p></details>
+    <details><summary><span class="mono">04</span>¿Puedo usar las fotos en redes?</summary><p>Claro. Puedes publicarlas en tus redes y las de tu club o marca citando @crossclover_.</p></details>
+    <details><summary><span class="mono">05</span>¿Trabajas con clubes toda la temporada?</summary><p>Sí, tengo packs por partido y de temporada completa. Los tienes en la página de tarifas para clubes.</p></details>
+  </div>
 </div></section>
-
-<style>
-#contacto{background:#0a1430;color:#fff;text-align:center}
-#contacto h2{font-size:clamp(40px,6vw,72px)}
-#contacto p{color:#c3cad6;font-size:18px;max-width:50ch;margin:14px auto 28px}
-#contacto .num{display:block;font:800 clamp(40px,7vw,80px)/1 "Big Shoulders Display",Impact,sans-serif;color:var(--ball);text-decoration:none;margin-bottom:26px}
-#contacto .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-#contacto .btn.ghost{color:#fff}
-footer{background:#0a1430;color:#8b95a5;text-align:center;padding:0 16px 28px;font-size:14px}
-</style>
-<section class="band" id="contacto">
-  <h2>¿Hablamos?</h2>
-  <p>Cuéntame tu partido, tu evento o tu idea y te respondo con un presupuesto. Horario adaptable a lo que necesites.</p>
-  <a class="num" href="tel:+34744612150">744 612 150</a>
-  <div class="ctas"><a class="btn main" href="https://wa.me/34744612150">Escríbeme por WhatsApp</a><a class="btn ghost" href="mailto:hola@crosscloverphoto.com">hola@crosscloverphoto.com</a><a class="btn ghost" href="https://www.instagram.com/crossclover_/">Instagram @crossclover_</a><a class="btn ghost" href="https://www.linkedin.com/in/jairopidal">LinkedIn</a></div>
-</section>
-<footer>CrossClover photo · Fotografía y vídeo · Cullera, Valencia · <a href="/legal.html">Aviso legal y privacidad</a></footer>
+<footer><span class="mono">CrossClover photo · Cullera, Valencia</span><span class="mono"><a href="legal.html">Aviso legal y privacidad</a></span></footer>
 
 <script>
 {
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Menú
+const mb=document.getElementById('mbtn'),menu=document.getElementById('menu');
+const setMenu=o=>{mb.setAttribute('aria-expanded',o);menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o)};
+mb.onclick=()=>setMenu(mb.getAttribute('aria-expanded')!=='true');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>setMenu(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+// Aparición
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// Manifiesto palabra a palabra
+const say=document.getElementById('say');
+say.dataset.text.split(' ').forEach(w=>{const s=document.createElement('span');const hl=/^\*.*\*[,.]?$/.test(w);s.textContent=w.replace(/\*/g,'')+' ';if(hl)s.className='hl';say.appendChild(s)});
+const words=[...say.querySelectorAll('span:not(.chip)')];
+const paint=()=>{const r=say.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const n=reduce?words.length:Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));say.classList.toggle('started',p>0)};
+
+// Línea del proceso
+const track=document.getElementById('track');
+const line=()=>{const r=track.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.9-r.top)/(innerHeight*.6)));track.style.setProperty('--p',(p*100).toFixed(1)+'%')};
+const onScroll=()=>{paint();line()};addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+// Baraja
+const cards=[...document.querySelectorAll('#deck img')],cnt=document.getElementById('dcnt');let top=0;
+const lay=()=>{cards.forEach((c,i)=>{const p=(i-top+cards.length)%cards.length;c.dataset.p=p<4?p:'hide'});cnt.textContent=String(top+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0')};
+const next=()=>{const cur=cards[top];cur.dataset.p='out';top=(top+1)%cards.length;setTimeout(lay,reduce?0:260)};
+const prev=()=>{top=(top-1+cards.length)%cards.length;lay()};
+const deck=document.getElementById('deck');deck.onclick=next;deck.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}};
+document.getElementById('dnext').onclick=next;document.getElementById('dprev').onclick=prev;lay();
+let auto=reduce?null:setInterval(()=>{if(!document.hidden)next()},4200);
+deck.addEventListener('mouseenter',()=>{clearInterval(auto);auto=null});
+
+
+// Transición de la portada: un clic o un deslizamiento lleva a la siguiente sección
+const hero=document.getElementById('inicio'),hin=document.getElementById('heroin'),himg=document.getElementById('heroimg'),target=document.getElementById('manifiesto');
+let busy=false;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const glide=to=>{if(busy)return;busy=true;const from=scrollY,d=to-from;if(reduce||!d){scrollTo({top:to,behavior:'instant'});busy=false;return}
+ const T=1100,t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/T);scrollTo({top:from+d*ease(k),behavior:'instant'});if(k<1)requestAnimationFrame(step);else setTimeout(()=>busy=false,250)};requestAnimationFrame(step)};
+const heroFx=()=>{const h=hero.offsetHeight,p=Math.min(1,Math.max(0,scrollY/h));
+ if(reduce)return;himg.style.transform=`translateY(${p*30}%) scale(${1+p*.25})`;himg.style.animation='none';
+ hin.style.transform=`translateY(${-p*90}px) scale(${1-p*.06})`;hin.style.opacity=String(1-p*1.4);hero.style.setProperty('--fx',p)};
+addEventListener('scroll',heroFx,{passive:true});
+const down=()=>glide(target.offsetTop),up=()=>glide(0);
+document.getElementById('godown').onclick=e=>{e.stopPropagation();down()};
+hero.addEventListener('click',e=>{if(!e.target.closest('a,button'))down()});
+addEventListener('wheel',e=>{const tTop=target.offsetTop;
+ if(busy){e.preventDefault();return}
+ if(scrollY<tTop-4&&e.deltaY>0){e.preventDefault();down()}
+ else if(scrollY<=tTop+4&&scrollY>0&&e.deltaY<0){e.preventDefault();up()}},{passive:false});
+let ty=null;
+addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchmove',e=>{if(ty===null)return;const dy=ty-e.touches[0].clientY,tTop=target.offsetTop;
+ if(busy){e.preventDefault();return}
+ if(scrollY<tTop-4&&dy>12){e.preventDefault();ty=null;down()}
+ else if(scrollY<=tTop+4&&scrollY>0&&dy<-12){e.preventDefault();ty=null;up()}},{passive:false});
+addEventListener('keydown',e=>{if(menu.classList.contains('open'))return;const tTop=target.offsetTop;
+ if(scrollY<tTop-4&&['ArrowDown','PageDown',' '].includes(e.key)&&!e.target.closest('input,textarea,button,a,summary')){e.preventDefault();down()}});
+heroFx();
+
+
+// Servicios: las tarjetas de atrás se encogen y oscurecen cuando la siguiente se apila encima
+const sv=[...document.querySelectorAll('.svc a')];
+const stack=()=>{if(reduce)return;sv.forEach((c,i)=>{const n=sv[i+1];if(!n){c.style.transform='';c.style.filter='';return}
+ const cr=c.getBoundingClientRect(),nr=n.getBoundingClientRect();const start=cr.bottom,end=cr.top+18;
+ const p=Math.min(1,Math.max(0,(start-nr.top)/(start-end)));c.style.transform=`scale(${1-p*.06})`;c.style.filter=`brightness(${1-p*.35})`})};
+addEventListener('scroll',stack,{passive:true});addEventListener('resize',stack);stack();
+
+// Portfolio
 const items=[
  ['01','deporte','Remate en el aire'],['02','deporte','Bloqueo doble'],['03','deporte','Bloqueo en la red'],['04','deporte','Colocación a una mano'],
  ['05','deporte','Recepción de la líbero'],['06','deporte','Recepción'],['07','deporte','Celebración de un punto'],['08','deporte','Equipo saltando en piña'],
  ['09','deporte','Celebración'],['10','deporte','Piña del equipo'],['11','deporte','Jugador con balón'],['12','deporte','Celebración'],
+ ['21','deporte','Piña antes del punto'],['22','deporte','Remate contra el bloqueo'],['23','deporte','Preparando el saque'],
  ['13','retrato','Retrato urbano'],['14','retrato','Retrato nocturno'],['15','retrato','Retrato editorial'],
  ['19','creativa','Fotografía urbana']];
 const grid=document.getElementById('grid'),lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');
-let shown=items,cur=0;
-function draw(f){
-  shown=f==='todo'?items:items.filter(i=>i[1]===f);
-  grid.innerHTML=shown.map((i,k)=>`<button type="button" data-k="${k}" aria-label="Ampliar: ${i[2]}"><img src="img/t/${i[0]}.jpg" alt="${i[2]}" loading="lazy"></button>`).join('');
-}
-function open(k){cur=(k+shown.length)%shown.length;lbimg.src='img/'+shown[cur][0]+'.jpg';lbimg.alt=shown[cur][2];lbcap.textContent=shown[cur][2];if(!lb.open)lb.showModal();}
-document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f);});
-grid.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.k);});
-document.getElementById('lbprev').addEventListener('click',()=>open(cur-1));
-document.getElementById('lbnext').addEventListener('click',()=>open(cur+1));
-document.getElementById('lbclose').addEventListener('click',()=>lb.close());
-lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')lb.close();});
-document.addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1);});
-addEventListener('claude:export',e=>e.detail.setRows('#grid',items.map(i=>({Foto:i[2],Categoría:i[1]}))));
+let shown=[],idx=0;
+const draw=f=>{grid.innerHTML='';shown=items.filter(i=>f==='todo'||i[1]===f);shown.forEach(([n,,t],k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ampliar: '+t);b.innerHTML=`<img src="img/t/${n}.jpg" alt="${t}" loading="lazy"><span class="mono">${t}</span>`;b.onclick=()=>open(k);grid.appendChild(b)})};
+const open=k=>{idx=k;const [n,,t]=shown[k];lbimg.src=`img/${n}.jpg`;lbimg.alt=t;lbcap.textContent=t;if(!lb.open)lb.showModal()};
+document.getElementById('lbprev').onclick=()=>open((idx-1+shown.length)%shown.length);
+document.getElementById('lbnext').onclick=()=>open((idx+1)%shown.length);
+document.getElementById('lbclose').onclick=()=>lb.close();
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')open((idx-1+shown.length)%shown.length);if(e.key==='ArrowRight')open((idx+1)%shown.length)});
+document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)});
 draw('todo');
 }
 </script>
 <script>
-(()=>{const h=document.getElementById('inicio');if(!h)return;const im=[...h.querySelectorAll('.slides img')],d=[...h.querySelectorAll('.dots button')];let i=0,t;
-const rm=matchMedia('(prefers-reduced-motion: reduce)');
-const go=n=>{im[i].classList.remove('on');d[i].removeAttribute('aria-current');i=(n+im.length)%im.length;im[i].classList.add('on');d[i].setAttribute('aria-current','true');};
-const play=()=>{clearInterval(t);if(!rm.matches)t=setInterval(()=>go(i+1),5000);};
-d.forEach((b,n)=>b.addEventListener('click',()=>{go(n);play();}));
-h.addEventListener('mouseenter',()=>clearInterval(t));h.addEventListener('mouseleave',play);
-document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(t):play());
-rm.addEventListener('change',play);play();})();
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+document.querySelectorAll('.svc a').forEach(a=>a.addEventListener('click',e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();
+ const im=a.querySelector('.ph img'),r=im.getBoundingClientRect(),t=a.querySelector('h3').textContent;
+ const d=document.createElement('div');d.className='pt';
+ Object.assign(d.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+ d.innerHTML='<img alt="" src="'+im.getAttribute('src')+'" style="object-position:'+(im.style.objectPosition||'50% 50%')+'"><b></b>';
+ d.querySelector('b').textContent=t; document.body.appendChild(d);d.getBoundingClientRect();requestAnimationFrame(()=>{Object.assign(d.style,{left:0,top:0,width:'100vw',height:'100vh'});d.classList.add('on')});
+ try{sessionStorage.setItem('pt',JSON.stringify({src:im.getAttribute('src'),pos:im.style.objectPosition||'',t}))}catch(_){}
+ setTimeout(()=>location.href=a.href,900);
+}));
+addEventListener('pageshow',()=>document.querySelectorAll('.pt').forEach(x=>x.remove()));
+})();
 </script>
 </body>
 </html>
